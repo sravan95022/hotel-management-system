@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guest Management — Hotel Management System</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">🏨 Grand<span>Stay</span></div>
+  <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="guests.html">Guests</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="bookings.html">Bookings</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Guest Management</h1>
+    <p>Register guests and manage their details.</p>
+  </div>
+
+  <div id="guestMessage" class="message"></div>
+
+  <div class="panel">
+    <h2>Add New Guest</h2>
+    <form id="addGuestForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" required />
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input type="text" id="address" />
+        </div>
+        <div class="form-group">
+          <label for="idProof">ID Proof (e.g. Aadhaar / Passport No.)</label>
+          <input type="text" id="idProof" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">➕ Add Guest</button>
+        <button type="reset" class="btn btn-secondary">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>All Guests</h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search guest by name..." />
+      <button class="btn btn-primary" id="searchBtn">🔍 Search</button>
+      <button class="btn btn-secondary" id="clearSearchBtn">Clear</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>ID Proof</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="guestTableBody">
+          <tr><td colspan="7" class="empty-state">Loading guests...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 GrandStay Hotel Management System. All rights reserved.</footer>
+
+<!-- Edit Guest Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h2>Edit Guest</h2>
+    <form id="editGuestForm">
+      <input type="hidden" id="editId" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="editName">Full Name</label>
+          <input type="text" id="editName" required />
+        </div>
+        <div class="form-group">
+          <label for="editEmail">Email</label>
+          <input type="email" id="editEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="editPhone">Phone</label>
+          <input type="text" id="editPhone" required />
+        </div>
+        <div class="form-group">
+          <label for="editAddress">Address</label>
+          <input type="text" id="editAddress" />
+        </div>
+        <div class="form-group">
+          <label for="editIdProof">ID Proof</label>
+          <input type="text" id="editIdProof" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/guests.js"></script>
+</body>
+</html>

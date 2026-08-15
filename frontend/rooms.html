@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Room Management — Hotel Management System</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">🏨 Grand<span>Stay</span></div>
+  <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="guests.html">Guests</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="bookings.html">Bookings</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Room Management</h1>
+    <p>Add rooms, manage pricing and availability.</p>
+  </div>
+
+  <div id="roomMessage" class="message"></div>
+
+  <div class="panel">
+    <h2>Add New Room</h2>
+    <form id="addRoomForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="roomNumber">Room Number</label>
+          <input type="text" id="roomNumber" required />
+        </div>
+        <div class="form-group">
+          <label for="roomType">Room Type</label>
+          <select id="roomType" required>
+            <option value="">Select type</option>
+            <option value="Single">Single</option>
+            <option value="Double">Double</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Suite">Suite</option>
+            <option value="Family">Family</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="price">Price / Night (₹)</label>
+          <input type="number" id="price" min="1" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="capacity">Capacity (guests)</label>
+          <input type="number" id="capacity" min="1" value="2" required />
+        </div>
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="available">Available</option>
+            <option value="occupied">Occupied</option>
+            <option value="maintenance">Maintenance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <input type="text" id="description" placeholder="e.g. Sea-facing, balcony" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">➕ Add Room</button>
+        <button type="reset" class="btn btn-secondary">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>All Rooms</h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search room by type..." />
+      <button class="btn btn-primary" id="searchBtn">🔍 Search</button>
+      <button class="btn btn-secondary" id="availableBtn">✅ Show Available Only</button>
+      <button class="btn btn-secondary" id="clearSearchBtn">Clear</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Room #</th><th>Type</th><th>Price/Night</th><th>Capacity</th><th>Description</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="roomTableBody">
+          <tr><td colspan="8" class="empty-state">Loading rooms...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 GrandStay Hotel Management System. All rights reserved.</footer>
+
+<!-- Edit Room Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h2>Edit Room</h2>
+    <form id="editRoomForm">
+      <input type="hidden" id="editId" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="editRoomNumber">Room Number</label>
+          <input type="text" id="editRoomNumber" required />
+        </div>
+        <div class="form-group">
+          <label for="editRoomType">Room Type</label>
+          <select id="editRoomType" required>
+            <option value="Single">Single</option>
+            <option value="Double">Double</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Suite">Suite</option>
+            <option value="Family">Family</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editPrice">Price / Night (₹)</label>
+          <input type="number" id="editPrice" min="1" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="editCapacity">Capacity</label>
+          <input type="number" id="editCapacity" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="editStatus">Status</label>
+          <select id="editStatus">
+            <option value="available">Available</option>
+            <option value="occupied">Occupied</option>
+            <option value="maintenance">Maintenance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editDescription">Description</label>
+          <input type="text" id="editDescription" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/rooms.js"></script>
+</body>
+</html>

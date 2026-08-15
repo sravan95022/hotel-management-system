@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Booking Management — Hotel Management System</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">🏨 Grand<span>Stay</span></div>
+  <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="guests.html">Guests</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="bookings.html">Bookings</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Booking Management</h1>
+    <p>Book rooms for guests and manage reservations.</p>
+  </div>
+
+  <div id="bookingMessage" class="message"></div>
+
+  <div class="panel">
+    <h2>Book a Room</h2>
+    <form id="addBookingForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="guestSelect">Guest</label>
+          <select id="guestSelect" required>
+            <option value="">Select guest</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="roomSelect">Available Room</label>
+          <select id="roomSelect" required>
+            <option value="">Select room</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="checkIn">Check-in Date</label>
+          <input type="date" id="checkIn" required />
+        </div>
+        <div class="form-group">
+          <label for="checkOut">Check-out Date</label>
+          <input type="date" id="checkOut" required />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">📅 Book Room</button>
+        <button type="reset" class="btn btn-secondary">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>All Bookings</h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search booking by guest name..." />
+      <button class="btn btn-primary" id="searchBtn">🔍 Search</button>
+      <button class="btn btn-secondary" id="clearSearchBtn">Clear</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Total</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookingTableBody">
+          <tr><td colspan="8" class="empty-state">Loading bookings...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 GrandStay Hotel Management System. All rights reserved.</footer>
+
+<!-- Edit Booking Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h2>Edit Booking</h2>
+    <form id="editBookingForm">
+      <input type="hidden" id="editId" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="editRoomSelect">Room</label>
+          <select id="editRoomSelect" required></select>
+        </div>
+        <div class="form-group">
+          <label for="editCheckIn">Check-in Date</label>
+          <input type="date" id="editCheckIn" required />
+        </div>
+        <div class="form-group">
+          <label for="editCheckOut">Check-out Date</label>
+          <input type="date" id="editCheckOut" required />
+        </div>
+        <div class="form-group">
+          <label for="editStatus">Status</label>
+          <select id="editStatus">
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="checked_out">Checked Out</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/bookings.js"></script>
+</body>
+</html>

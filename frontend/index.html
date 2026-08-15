@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hotel Management System</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">🏨 Grand<span>Stay</span></div>
+  <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="guests.html">Guests</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="bookings.html">Bookings</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <h1>Hotel Management System</h1>
+    <p>Manage guests, rooms, and bookings — all from one clean dashboard.</p>
+  </div>
+
+  <div class="stat-grid" id="statGrid">
+    <div class="stat-card"><div class="stat-value" id="statGuests">—</div><div class="stat-label">Total Guests</div></div>
+    <div class="stat-card"><div class="stat-value" id="statRooms">—</div><div class="stat-label">Total Rooms</div></div>
+    <div class="stat-card"><div class="stat-value" id="statAvailable">—</div><div class="stat-label">Available Rooms</div></div>
+    <div class="stat-card"><div class="stat-value" id="statBookings">—</div><div class="stat-label">Active Bookings</div></div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="icon">🧑‍💼</div>
+      <h3>Guest Management</h3>
+      <p>Register new guests and manage their details.</p>
+      <a href="guests.html"><button class="btn btn-primary">Go to Guests</button></a>
+    </div>
+    <div class="card">
+      <div class="icon">🛏️</div>
+      <h3>Room Management</h3>
+      <p>Add rooms, update pricing, and check availability.</p>
+      <a href="rooms.html"><button class="btn btn-primary">Go to Rooms</button></a>
+    </div>
+    <div class="card">
+      <div class="icon">📅</div>
+      <h3>Booking Management</h3>
+      <p>Book rooms for guests and manage reservations.</p>
+      <a href="bookings.html"><button class="btn btn-primary">Go to Bookings</button></a>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 GrandStay Hotel Management System. All rights reserved.</footer>
+
+<script src="js/common.js"></script>
+<script>
+  async function loadStats() {
+    try {
+      const [guests, rooms, available, bookings] = await Promise.all([
+        apiRequest("/guests"),
+        apiRequest("/rooms"),
+        apiRequest("/rooms/available"),
+        apiRequest("/bookings"),
+      ]);
+      document.getElementById("statGuests").textContent = guests.length;
+      document.getElementById("statRooms").textContent = rooms.length;
+      document.getElementById("statAvailable").textContent = available.length;
+      document.getElementById("statBookings").textContent = bookings.filter(
+        (b) => b.status === "confirmed"
+      ).length;
+    } catch (e) {
+      console.error("Failed to load dashboard stats:", e.message);
+    }
+  }
+  loadStats();
+</script>
+</body>
+</html>
